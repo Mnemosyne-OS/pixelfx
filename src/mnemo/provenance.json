@@ -1,0 +1,2203 @@
+{
+  "upstream": "https://github.com/patch-gg/pixelfx",
+  "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+  "commitDate": "2026-11-12",
+  "licence": "MIT (LICENSE at the repository root: Copyright (c) 2026 Patch, Copyright (c) 2026 Hugo Duprez)",
+  "excluded": [
+    {
+      "path": "gallery/fonts/PatchPixel-Regular.woff2",
+      "why": "Patch's own typeface, \"All rights reserved\", not covered by the MIT license (gallery/fonts/NOTICE.md)."
+    },
+    {
+      "path": "gallery/",
+      "why": "The upstream web gallery: the cartridge draws its own screen in the app's theme."
+    },
+    {
+      "path": "tools/",
+      "why": "Node command-line tools (render, sheets, check); the GIF and MP4 previews call a system ffmpeg."
+    },
+    {
+      "path": "skills/, docs/, .claude-plugin/",
+      "why": "The Claude Code skill, its docs and the README pictures: not needed to play the effects."
+    }
+  ],
+  "counts": {
+    "files": 281,
+    "duprez": 203,
+    "hollowCrown": 1,
+    "patchOnly": 77
+  },
+  "files": [
+    {
+      "file": "core/act.js",
+      "origin": [
+        "Patch",
+        "rehan-remade (Hollow Crown)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/actor.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/chain.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/color.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/font.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/fx.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/index.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/math.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/painter.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/particles.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/poses.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/rig.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/scene.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/shapes.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "core/sim.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/arcane/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/arcane/arcane-beam.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/arcane/arcane-missiles.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/arcane/arcane-orb.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/arcane/blink-in.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/arcane/blink-out.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/arcane/magic-circle-cast.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/arcane/mana-burst.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/arcane/portal.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/arcane/rune-circle.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/arcane/spell-charge.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/arcane/star-fall.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/arcane/time-stop.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/categories.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/critters/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/critters/bat.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/critters/bird.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/critters/butterfly.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/critters/eyeball.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/critters/fish-school.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/critters/flying-skull.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/critters/frog.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/critters/ghost.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/critters/jellyfish.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/critters/slime.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/critters/snake.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/critters/wisp.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/explosions/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/explosions/barrel-explosion.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/explosions/big-explosion.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/explosions/cartoon-pow.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/explosions/dirt-explosion.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/explosions/firework-burst.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/explosions/firework-rocket.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/explosions/grenade.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/explosions/implosion.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/explosions/nuke.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/explosions/plasma-explosion.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/explosions/small-explosion.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/explosions/smoke-bomb.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/fire/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/fire/brazier.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/fire/campfire.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/fire/candle.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/fire/fire-breath.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/fire/fire-ring.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/fire/fire-tornado.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/fire/fireball.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/fire/flame-pillar.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/fire/flamethrower.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/fire/meteor.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/fire/spirit-flame.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/fire/torch.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/holy/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/holy/blessing.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/holy/divine-shield.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/holy/feather-burst.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/holy/halo.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/holy/heal-aoe.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/holy/heal.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/holy/holy-pillar.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/holy/resurrection.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/holy/smite.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/holy/sunburst.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ice/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ice/blizzard-vortex.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ice/freeze.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ice/frost-breath.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ice/frost-nova.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ice/ice-crystal.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ice/ice-lance.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ice/ice-shatter.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ice/ice-spikes.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ice/icicle-fall.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ice/snowflake-burst.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/impacts/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/impacts/blunt-hit.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/impacts/bullet-impact.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/impacts/crit-hit.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/impacts/ground-slam.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/impacts/heavy-landing.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/impacts/hit-flash.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/impacts/hit-spark.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/impacts/impact-frame.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/impacts/parry.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/impacts/ricochet.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/impacts/shield-block.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/index.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/lightning/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/lightning/ball-lightning.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/lightning/chain-lightning.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/lightning/charge-up.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/lightning/electrified.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/lightning/lightning-strike.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/lightning/plasma-ball.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/lightning/spark-arc.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/lightning/storm-cloud.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/lightning/tesla-coil.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/lightning/thunderclap.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/lightning/zap-hit.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/melee/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/melee/claw-swipe.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/melee/dagger-flurry.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/melee/double-slash.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/melee/hammer-smash.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/melee/heavy-cleave.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/melee/scythe-reap.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/melee/spear-sweep.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/melee/spin-slash.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/melee/sword-slash.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/melee/thrust.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/melee/uppercut.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/melee/whip-crack.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/moves/arrow-shot.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/moves/dash-strike.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/moves/earth-stomp.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/moves/fireball-throw.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/moves/ground-pound.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/moves/holy-smite.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/moves/ice-lance-throw.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/moves/lightning-call.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/moves/meteor-call.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/moves/pistol-shots.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/moves/rocket-launcher.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/moves/sword-combo.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/acid-splash.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/boulder.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/earth-spike.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/healing-bloom.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/leaf-storm.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/poison-cloud.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/quake.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/root-snare.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/spore-burst.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/thorns.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/tornado.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/toxic-puddle.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/nature/vine-whip.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/pickups/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/pickups/chest-open.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/pickups/coin-spin.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/pickups/collect-burst.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/pickups/crystal-shard.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/pickups/gem-spin.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/pickups/heart-pickup.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/pickups/key-glint.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/pickups/loot-beam.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/pickups/potion.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/pickups/power-star.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/pickups/xp-orb.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/arrow.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/bullet-tracer.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/cannonball.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/energy-disc.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/flare.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/homing-missile.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/laser-bolt.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/magic-missile.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/muzzle-pistol.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/muzzle-shotgun.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/muzzle-smg.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/plasma-shot.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/projectiles/rocket.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/scifi/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/scifi/emp-blast.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/scifi/energy-core.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/scifi/force-field.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/scifi/glitch.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/scifi/hologram.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/scifi/jetpack.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/scifi/laser-grid.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/scifi/scanner.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/scifi/teleporter-pad.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/scifi/tractor-beam.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/scifi/warp-in.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/scifi/warp-out.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/shadow/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/shadow/black-hole.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/shadow/curse.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/shadow/dark-explosion.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/shadow/eclipse.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/shadow/grasping-hands.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/shadow/hex-sigil.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/shadow/life-steal.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/shadow/necro-skulls.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/shadow/shadow-flames.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/shadow/shadow-tendrils.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/shadow/soul-drain.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/shadow/void-orb.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/spawn/_lib.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/spawn/coin-drop.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/spawn/disintegrate.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/spawn/dissolve-burn.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/spawn/egg-hatch.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/spawn/poof.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/spawn/respawn-beam.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/spawn/shatter-death.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/spawn/soul-rise.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/spawn/spawn-portal.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/spawn/summon-rise.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/bleeding.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/burning.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/charmed.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/confused.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/cursed.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/frozen.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/haste.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/petrified.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/poisoned.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/rage.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/sleep.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/slowed.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/status/stunned.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/transitions/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/transitions/blinds.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/transitions/burn-away.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/transitions/crt-off.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/transitions/diamond-wipe.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/transitions/glitch-wipe.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/transitions/iris.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/transitions/pixel-dissolve.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/transitions/shatter-wipe.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/transitions/slash-wipe.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/transitions/star-iris.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ui/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ui/achievement.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ui/coin-collect.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ui/combo-counter.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ui/confetti.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ui/countdown.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ui/crit-number.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ui/damage-number.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ui/exclamation.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ui/health-bar-hit.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ui/heart-lost.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ui/level-up.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/ui/quest-complete.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/water/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/water/bubbles.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/water/drip.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/water/fountain.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/water/geyser.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/water/rain-splash.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/water/ripples.js",
+      "origin": [
+        "Patch"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/water/splash.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/water/water-jet.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/water/water-orb.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/water/waterfall.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/water/wave-crash.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/water/whirlpool.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/weather/_lib.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/weather/aurora.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/weather/blizzard.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/weather/cherry-blossoms.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/weather/clouds.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/weather/falling-leaves.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/weather/fireflies.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/weather/fog.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/weather/god-rays.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/weather/rain.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/weather/shooting-stars.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/weather/snow.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    },
+    {
+      "file": "fx/weather/storm.js",
+      "origin": [
+        "Patch",
+        "Hugo Duprez (Sprite Fusion pixel art VFX)"
+      ],
+      "licence": "MIT"
+    }
+  ]
+}

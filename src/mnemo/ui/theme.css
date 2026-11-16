@@ -1,0 +1,354 @@
+/*
+ * theme.css: Pixel FX wears the app's theme, whichever one the person picked
+ * in Settings › Appearance (skill style-cartouche §0). main.tsx calls
+ * onHostConfig(): the host's computed variables land on <html> at load and on
+ * every change, and every rule below reads them under the app's own names.
+ * The second value of each var() is only what a frame opened outside the OS
+ * shows (vite dev): the app's dark theme. Same shapes as Lab Watch: cards
+ * rounded 12 px, buttons and fields 8 px, the system font.
+ *
+ * The effects themselves are recoloured from the same variables, read by
+ * src/engine/themeColors.ts through the hidden `.pfx-probes` below.
+ */
+
+/* The SDK lands the base the theme is drawn on: native controls follow it. */
+:root { color-scheme: dark; }
+:root[data-theme='light'] { color-scheme: light; }
+
+html, body, #root { margin: 0; height: 100%; }
+body { background: var(--bg-void, #141416); }
+/* Inside a Mnemosyne OS window the window paints the theme's ground and this
+   frame stays transparent (main.tsx sets `in-host` before the first paint). */
+html.in-host, html.in-host body { background: transparent; }
+#root { overflow: auto; }
+
+/* The colours the effects are recoloured from. Read, never shown. */
+.pfx-probes { position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.pfx-probes [data-v='ground'] { color: var(--bg-void, #141416); }
+.pfx-probes [data-v='ink'] { color: var(--text-primary, #f5f0e8); }
+.pfx-probes [data-v='accent'] { color: var(--accent, #7c4dff); }
+.pfx-probes [data-v='info'] { color: var(--accent-info-text, rgba(140, 190, 255, 0.85)); }
+.pfx-probes [data-v='success'] { color: var(--accent-success-text, rgba(120, 210, 150, 0.85)); }
+.pfx-probes [data-v='warning'] { color: var(--accent-warning-text, rgba(255, 180, 80, 0.85)); }
+.pfx-probes [data-v='danger'] { color: var(--accent-danger-text, rgba(255, 120, 120, 0.85)); }
+
+.pfx-root {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 16px;
+  color: var(--text-primary, #f5f0e8);
+  font-family: var(--font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.pfx-root *, .pfx-root *::before, .pfx-root *::after { box-sizing: border-box; }
+
+/* ── buttons ─────────────────────────────────────────────────────────── */
+.pfx-root button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-focus, rgba(255, 255, 255, 0.12));
+  border-radius: 8px;
+  background: var(--bg-surface, rgba(255, 255, 255, 0.04));
+  color: var(--text-primary, #f5f0e8);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.pfx-root button:hover:not(:disabled) {
+  background: var(--bg-surface-hover, rgba(255, 255, 255, 0.07));
+  border-color: var(--border-active, rgba(255, 255, 255, 0.18));
+}
+.pfx-root button:disabled { opacity: 0.5; cursor: default; }
+.pfx-root button:focus-visible { outline: 2px solid var(--accent, #7c4dff); outline-offset: 2px; }
+/* The main action is tinted with the accent, never a block of solid colour (§1). */
+.pfx-root button.primary {
+  background: var(--accent-soft, rgba(124, 77, 255, 0.16));
+  border-color: color-mix(in srgb, var(--accent, #7c4dff) 55%, transparent);
+  font-weight: 600;
+}
+.pfx-root button.icon-btn { padding: 6px; width: 32px; height: 32px; }
+.pfx-root svg { width: 16px; height: 16px; flex: none; }
+
+/* What is chosen shows, in the app's accent (§2). */
+.pfx-root .chosen {
+  background: var(--accent-soft, rgba(124, 77, 255, 0.16));
+  border-color: color-mix(in srgb, var(--accent, #7c4dff) 55%, transparent);
+}
+/* The generic hover outranks .chosen: the chosen and the main action name themselves. */
+.pfx-root button.primary:hover:not(:disabled),
+.pfx-root button.chosen:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent, #7c4dff) 24%, transparent);
+  border-color: color-mix(in srgb, var(--accent, #7c4dff) 70%, transparent);
+}
+
+.lab { font-size: 12px; color: var(--text-muted, rgba(245, 240, 232, 0.6)); }
+
+/* ── the bar: title, search, display settings ─────────────────────────── */
+.pfx-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: var(--bg-surface, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
+  border-radius: 12px;
+}
+.pfx-bar h1 { margin: 0; font-size: 20px; font-weight: 600; }
+.pfx-title { display: flex; align-items: baseline; gap: 10px; }
+.pfx-search {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px 0 10px;
+  border: 1px solid var(--border-focus, rgba(255, 255, 255, 0.12));
+  border-radius: 8px;
+  background: var(--bg-input, rgba(255, 255, 255, 0.05));
+  color: var(--text-muted, rgba(245, 240, 232, 0.6));
+}
+.pfx-search:focus-within { outline: 2px solid color-mix(in srgb, var(--accent, #7c4dff) 55%, transparent); }
+.pfx-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary, #f5f0e8);
+  font: inherit;
+  outline: none;
+}
+.pfx-search input::placeholder { color: var(--text-muted, rgba(245, 240, 232, 0.6)); }
+.pfx-root .pfx-search button.icon-btn { width: 26px; height: 26px; padding: 4px; border-color: transparent; background: transparent; }
+.pfx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* A segmented control: the chosen segment in the accent (§2). */
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
+  border-radius: 10px;
+  background: var(--bg-surface, rgba(255, 255, 255, 0.04));
+}
+.pfx-root .segmented button { border-color: transparent; background: transparent; padding: 4px 8px; min-height: 28px; }
+.pfx-root .segmented button.icon-btn { width: 28px; height: 28px; padding: 5px; }
+.pfx-root .segmented button.chosen {
+  background: var(--accent-soft, rgba(124, 77, 255, 0.16));
+  border-color: color-mix(in srgb, var(--accent, #7c4dff) 55%, transparent);
+  font-weight: 600;
+}
+.speed button { font-variant-numeric: tabular-nums; min-width: 34px; }
+
+/* A palette button shows its ramp, computed from the theme (themeRamp.ts). */
+.swatch { display: inline-flex; width: 40px; height: 14px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06)); }
+.swatch i { flex: 1; }
+
+/* ── category filter: tiles with their count, "All" first (§4) ───────── */
+.pfx-filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 2px 12px; }
+.pfx-root .chip-tile {
+  position: relative;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 5px 10px;
+}
+.chip-tile .n { color: var(--text-secondary, rgba(245, 240, 232, 0.85)); font-variant-numeric: tabular-nums; font-size: 12px; }
+.chip-tile.chosen::after {
+  content: '✓';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent, #7c4dff);
+  color: var(--text-on-accent, #fff);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ── notices ─────────────────────────────────────────────────────────── */
+.pfx-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
+  border-radius: 8px;
+  background: var(--bg-surface, rgba(255, 255, 255, 0.04));
+}
+.pfx-notice.warn { color: var(--accent-warning-text, rgba(255, 180, 80, 0.85)); }
+.pfx-notice.ok { color: var(--accent-success-text, rgba(120, 210, 150, 0.85)); }
+
+/* ── the gallery: tiles side by side as soon as they fit (§4) ────────── */
+.grid-wrap { container-type: inline-size; }
+.fx-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile-min)), 1fr));
+  /* A wide tile leaves a hole at a row's end: the next small tiles fill it. */
+  grid-auto-flow: row dense;
+}
+.fx-grid.size-s { --tile-min: 120px; gap: 8px; }
+.fx-grid.size-m { --tile-min: 190px; }
+.fx-grid.size-l { --tile-min: 300px; }
+/* Acts, full-screen and big effects take two columns where two fit (the upstream
+   gallery's "big" tiles); in one column they stay one wide, nothing overflows. */
+@container (min-width: 248px) { .fx-grid.size-s .tile.wide { grid-column: span 2; } }
+@container (min-width: 392px) { .fx-grid.size-m .tile.wide { grid-column: span 2; } }
+@container (min-width: 612px) { .fx-grid.size-l .tile.wide { grid-column: span 2; } }
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
+  border-radius: 12px;
+  background: var(--bg-surface, rgba(255, 255, 255, 0.04));
+  overflow: hidden;
+}
+.pfx-root .tile-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.pfx-root .tile-open:hover:not(:disabled) { background: var(--bg-surface-hover, rgba(255, 255, 255, 0.07)); border-color: transparent; }
+.stage { display: block; width: 100%; aspect-ratio: 6 / 5; }
+.tile.wide .stage { aspect-ratio: 12 / 5; }
+.stage canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.tile-meta { display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 10px; min-width: 0; }
+.tile-meta .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; }
+.size-s .tile-meta { padding: 4px 6px; }
+.size-s .tile-meta .name { font-size: 12px; text-align: center; }
+.pfx-root .fav { width: 28px; height: 28px; padding: 5px; border-color: transparent; background: transparent; color: var(--text-muted, rgba(245, 240, 232, 0.6)); }
+.pfx-root .fav.on { color: var(--accent, #7c4dff); }
+/* The overview is the picture and its name alone (§4); the star comes back on hover. */
+.size-s .tile-meta .lab { display: none; }
+.size-s .fav:not(.on) { display: none; }
+.size-s .tile:hover .fav, .size-s .tile:focus-within .fav { display: inline-flex; }
+
+/* The effect's own palette was drawn for a dark backdrop: on a light theme it
+   gets the app's photo backdrop, dark in every theme (--lightbox-veil). */
+:root[data-theme='light'] .pfx-root.palette-original .stage,
+:root[data-theme='light'] .pfx-root.palette-original .full-stage canvas {
+  background: var(--lightbox-veil, rgba(6, 7, 10, 0.94));
+}
+
+.empty { padding: 32px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; color: var(--text-secondary, rgba(245, 240, 232, 0.85)); }
+
+/* ── one effect, full view (§5) ──────────────────────────────────────── */
+.pfx-full {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 16px;
+  /* Outside the OS: the theme's ground, whole. */
+  background: var(--bg-void, #141416);
+  color: var(--text-primary, #f5f0e8);
+}
+/* Inside the OS shell a fixed view starts below the window's 36 px title bar,
+   and paints no ground of its own: the window already paints the theme's
+   (glass, grey or white). Repainted here, --bg-void is the board's colour, a
+   dark block in a glass window (style-cartouche §0). So the gallery behind is
+   hidden instead (visibility keeps its scroll position). */
+html.in-host .pfx-full { top: 36px; background: transparent; }
+.pfx-root.has-view > :not(.pfx-full) { visibility: hidden; }
+/* At the top, centred, and never under the ✕: as much room is kept on both sides. */
+.full-bar {
+  flex: none;
+  max-width: calc(100% - 104px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
+  border-radius: 12px;
+  background: var(--bg-panel, #161619);
+}
+.pfx-root .full-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; }
+.full-stage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.full-stage canvas { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; border-radius: 12px; }
+.full-info { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.full-info h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.full-info .desc { margin: 0; color: var(--text-secondary, rgba(245, 240, 232, 0.85)); }
+.full-info .status { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.full-info .status .ok { color: var(--accent-success-text, rgba(120, 210, 150, 0.85)); }
+.full-info .status .fail { color: var(--accent-danger-text, rgba(255, 120, 120, 0.85)); }
+.full-info .path { font-size: 12px; color: var(--text-muted, rgba(245, 240, 232, 0.6)); overflow-wrap: anywhere; }
+
+/* ── credits ─────────────────────────────────────────────────────────── */
+.pfx-credits { overflow: auto; align-items: stretch; }
+.credits-body {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  align-content: start;
+}
+.credit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
+  border-radius: 12px;
+  background: var(--bg-surface, rgba(255, 255, 255, 0.04));
+}
+.credit-card h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.credit-card p { margin: 0; }
+.credit-card .links { display: flex; flex-wrap: wrap; gap: 8px; }
+.credit-card.full { grid-column: 1 / -1; }
+.licence-text {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-input, rgba(255, 255, 255, 0.05));
+  color: var(--text-secondary, rgba(245, 240, 232, 0.85));
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── phone (375 px): one column, nothing wider than the screen (§4) ──── */
+@media (max-width: 600px) {
+  .pfx-root { padding: 10px; }
+  .pfx-filters { flex-wrap: nowrap; overflow-x: auto; padding-top: 10px; }
+  .pfx-tools { width: 100%; }
+  /* Six palettes side by side inside the bar at 375 px. */
+  .swatch { width: 26px; }
+  .pfx-root .segmented.palettes button { padding: 4px 6px; }
+  .pfx-full { padding: 10px 10px 12px; }
+  .full-bar { max-width: calc(100% - 52px); align-self: flex-start; justify-content: flex-start; }
+  .pfx-root .full-close { top: 10px; right: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pfx-root button { transition: none; }
+}
+
+.credits-title { margin: 0; padding: 2px 8px; font-size: 18px; font-weight: 600; }

@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src/mnemo"],
+  /* Tests stay out of the app build: shipping must not depend on the test
+     runner being installed. tsconfig.eslint.json types them. The upstream
+     pixelfx files (src/core, src/fx) are JavaScript and never type-checked (no allowJs): the
+     app meets them through src/mnemo/engine/vendor.d.ts. */
+  "exclude": ["src/mnemo/**/*.test.ts", "src/mnemo/**/*.test.tsx", "src/mnemo/test-setup.ts"]
+}

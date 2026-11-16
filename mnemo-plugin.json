@@ -1,0 +1,44 @@
+{
+  "name": "@mnemosyne-plugins/mnemo-pixel-fx",
+  "displayName": "Pixel FX",
+  "version": "0.1.0",
+  "category": "Creative",
+  "icon": "icon.svg",
+  "vendor": "Mnemosyne Labs",
+  "license": "MIT",
+  "description": "244 pixel art effects and animations, each one a small piece of code: fire, explosions, magic, weather, interface, pickups, critters and attacks acted out by a character. They play live in the colours of the theme you picked in Mnemosyne OS, or in their own palette. Mirror them, slow them down, search them, keep your favourites, and export any of them as a PNG sprite sheet. The effects are pixelfx by Patch, MIT License.",
+  "descriptionI18n": {
+    "en": "244 pixel art effects and animations, each one a small piece of code: fire, explosions, magic, weather, interface, pickups, critters and attacks acted out by a character. They play live in the colours of the theme you picked in Mnemosyne OS, or in their own palette. Mirror them, slow them down, search them, keep your favourites, and export any of them as a PNG sprite sheet. The effects are pixelfx by Patch, MIT License.",
+    "fr": "244 effets et animations en pixel art, chacun un petit bout de code : feu, explosions, magie, météo, interface, objets à ramasser, bestioles et attaques jouées par un personnage. Ils jouent en direct dans les couleurs du thème choisi dans Mnemosyne OS, ou dans leur propre palette. Retournez-les, ralentissez-les, cherchez-les, gardez vos favoris et exportez n'importe lequel en planche de sprites PNG. Les effets sont pixelfx, par Patch, sous licence MIT.",
+    "es": "244 efectos y animaciones en pixel art, cada uno un pequeño trozo de código: fuego, explosiones, magia, clima, interfaz, objetos para recoger, bichos y ataques representados por un personaje. Se reproducen en directo con los colores del tema elegido en Mnemosyne OS, o con su propia paleta. Dales la vuelta, ralentízalos, búscalos, guarda tus favoritos y exporta cualquiera como hoja de sprites PNG. Los efectos son pixelfx, de Patch, con licencia MIT."
+  },
+  "keywords": [
+    "pixel art",
+    "pixelfx",
+    "sprites",
+    "sprite sheet",
+    "vfx",
+    "effects",
+    "animation",
+    "game",
+    "particles",
+    "png"
+  ],
+  "permissions": [
+    "dialog:open"
+  ],
+  "updateStrategy": "git",
+  "entrypoints": {
+    "renderer": "http://localhost:5256/index.html"
+  },
+  "widgets": [
+    {
+      "id": "mnemo-pixel-fx-main",
+      "icon": "✨",
+      "name": "Pixel FX",
+      "route": "index.html",
+      "defaultWidth": 1100,
+      "defaultHeight": 780
+    }
+  ]
+}

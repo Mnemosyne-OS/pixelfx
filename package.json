@@ -15,9 +15,26 @@
   "scripts": {
     "render": "node tools/render.mjs",
     "check": "node tools/check.mjs",
-    "gallery": "node tools/serve.mjs"
+    "gallery": "node tools/serve.mjs",
+    "dev:cartridge": "vite --config vite.mnemo.config.ts",
+    "build:cartridge": "tsc -p tsconfig.json && vite build --config vite.mnemo.config.ts",
+    "test:cartridge": "vitest run --config vite.mnemo.config.ts",
+    "typecheck:cartridge": "tsc --noEmit -p tsconfig.eslint.json"
   },
   "devDependencies": {
-    "esbuild": "^0.25.10"
+    "esbuild": "^0.25.10",
+    "@mnemosyne_os/cartridge-sdk": "^0.6.1",
+    "@testing-library/jest-dom": "^6.4.8",
+    "@testing-library/react": "^16.0.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "jsdom": "^29.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@types/node": "^20.0.0",
+    "typescript": "~5.7.3",
+    "vite": "^5.4.1",
+    "vitest": "^3.2.7"
   }
 }

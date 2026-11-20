@@ -1,5 +1,7 @@
 node_modules/
-dist/
+# Mnemosyne OS cartridge build lives in dist/ and MUST be committed on this
+# branch: Hub installs download the branch's tarball and never run vite on the
+# user's machine. `npm run build:cartridge` refreshes it before a push.
 records/
 sheets/
 .DS_Store

@@ -29,10 +29,14 @@ of pixelfx is a merge from upstream (`UPSTREAM.md`).
 
 ```
 npm install
-npm run dev:cartridge     # dev server on port 5256, the one mnemo-plugin.json points at
+npm run dev:cartridge     # dev server on port 5256
 npm run test:cartridge
-npm run build:cartridge   # dist/
+npm run build:cartridge   # dist/, committed on this branch
 ```
+
+`mnemo-plugin.json` points at `index.html`, which Mnemosyne OS reads from the
+committed `dist/`: an install from MnemoHub downloads this branch and builds
+nothing. Run `npm run build:cartridge` before a push that changes the app.
 
 ## Credits
 

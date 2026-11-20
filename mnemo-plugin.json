@@ -27,9 +27,10 @@
   "permissions": [
     "dialog:open"
   ],
+  "repository": "https://github.com/Mnemosyne-OS/pixelfx",
   "updateStrategy": "git",
   "entrypoints": {
-    "renderer": "http://localhost:5256/index.html"
+    "renderer": "index.html"
   },
   "widgets": [
     {

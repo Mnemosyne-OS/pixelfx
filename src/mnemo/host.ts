@@ -69,6 +69,32 @@ export async function savePngInAppFolder(base64: string, nameFor: (copy: number)
   return { kind: 'refused', code: 'EXISTS' };
 }
 
+/**
+ * The app's folder, asked with no time limit (the first time, the host asks
+ * the person for `dialog:open`). Its path, or the refusal's code.
+ */
+export async function appFolder(): Promise<{ kind: 'ok'; folder: string } | { kind: 'refused'; code: string }> {
+  try {
+    const res = await sdk.invoke<{ folder: string }>('dialog.appFolder', {}, 0);
+    return { kind: 'ok', folder: res.folder };
+  } catch (err) {
+    console.error('[pixel-fx] no app folder', err);
+    return { kind: 'refused', code: codeOf(err) };
+  }
+}
+
+/** Writes PNG bytes under one name only: `EXISTS` when it is taken, never a copy name. */
+export async function writePngOnce(rel: string, base64: string): Promise<{ kind: 'saved' } | { kind: 'refused'; code: string }> {
+  try {
+    await sdk.invoke<{ path: string; bytes: number }>('dialog.writeAppBytes', { rel, base64 }, WRITE_TIMEOUT_MS);
+    return { kind: 'saved' };
+  } catch (err) {
+    const code = codeOf(err);
+    if (code !== 'EXISTS') console.error('[pixel-fx] sheet not saved', err);
+    return { kind: 'refused', code };
+  }
+}
+
 /** Shows a saved file selected in its folder, in the OS's file manager. */
 export async function showInFolder(path: string): Promise<void> {
   const res = await sdk.invoke<{ success?: boolean; error?: string } | null>('dialog.openInOS', { filePath: path });

@@ -191,6 +191,7 @@ html.in-host, html.in-host body { background: transparent; }
 }
 .pfx-notice.warn { color: var(--accent-warning-text, rgba(255, 180, 80, 0.85)); }
 .pfx-notice.ok { color: var(--accent-success-text, rgba(120, 210, 150, 0.85)); }
+.pfx-bulk-status:empty { display: none; }
 
 /* ── the gallery: tiles side by side as soon as they fit (§4) ────────── */
 .grid-wrap { container-type: inline-size; }

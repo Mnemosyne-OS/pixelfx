@@ -80,6 +80,18 @@ export const Download = () => (
     <path d="M8 2v8M4.5 6.8 8 10.3l3.5-3.5M2.5 13.5h11" />
   </Svg>
 );
+/** Several sheets going down at once: export every effect shown. */
+export const DownloadAll = () => (
+  <Svg>
+    <path d="M6 1.5v6.5M3.5 5.5 6 8l2.5-2.5M10.5 3v6.5M8 7l2.5 2.5L13 7M2.5 13.5h11" />
+  </Svg>
+);
+/** A folder: show the saved files. */
+export const Folder = () => (
+  <Svg>
+    <path d="M1.5 4.5v8a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H8L6.5 3h-4a1 1 0 0 0-1 1Z" />
+  </Svg>
+);
 export const Close = () => (
   <Svg>
     <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />

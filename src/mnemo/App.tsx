@@ -1,7 +1,8 @@
 /**
  * App — the gallery: 244 effects playing live in the theme's colours.
  *
- * The bar: search, colours, speed, mirror, pause, tile size, credits. Under
+ * The bar: search, colours, speed, mirror, pause, tile size, export of every
+ * effect shown (for the other apps), credits. Under
  * it the category tiles with their counts ("All" and "Favourites" first),
  * then the grid. A tile opens its effect full screen, where it is exported.
  * Favourites live in the cartridge's durable state (doc 73), the rest of the
@@ -17,6 +18,7 @@ import { useI18n } from './i18n/useI18n';
 import type { Key } from './i18n/strings';
 import { FavoritesStore, localPorts } from './state/favorites';
 import { loadPrefs, safeStorage, savePrefs, type Prefs, type TileSize } from './state/prefs';
+import { BulkExport } from './ui/BulkExport';
 import { Credits } from './ui/Credits';
 import { MirrorToggle, PaletteControl, SpeedControl } from './ui/controls';
 import { FullView } from './ui/FullView';
@@ -52,6 +54,7 @@ export default function App() {
   const [query, setQuery] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
   const [credits, setCredits] = useState(false);
+  const [bulkStatus, setBulkStatus] = useState<HTMLDivElement | null>(null);
   // The local copy is the primary and synchronous: shown at once, before the
   // host answers (measured before: "No favourite yet" while it was waited for).
   const [favorites, setFavorites] = useState<string[]>(() => localPorts(storage).readLocal()?.filter((id) => KNOWN_IDS.has(id)) ?? []);
@@ -219,11 +222,13 @@ export default function App() {
               );
             })}
           </div>
+          <BulkExport entries={shown} lut={lut} palette={prefs.palette} flip={prefs.flip} statusHost={bulkStatus} t={t} />
           <button type="button" className="icon-btn" title={t('tool.credits')} aria-label={t('tool.credits')} onClick={() => setCredits(true)}>
             <Info />
           </button>
         </div>
       </header>
+      <div ref={setBulkStatus} className="pfx-bulk-status" />
 
       <nav className="pfx-filters" aria-label={t('filter.label')}>
         {filterTile('all', t('filter.all'), counts.all ?? 0)}

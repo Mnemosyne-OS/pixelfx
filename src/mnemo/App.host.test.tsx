@@ -13,6 +13,8 @@ const host = vi.hoisted(() => ({
   hold: false,
   release: null as null | (() => void),
   saved: [] as string[],
+  written: [] as string[],
+  taken: new Set<string>(),
 }));
 
 vi.mock('./host', () => ({
@@ -30,6 +32,12 @@ vi.mock('./host', () => ({
   savePngInAppFolder: vi.fn(async (_b64: string, nameFor: (copy: number) => string) => {
     host.saved.push(nameFor(1));
     return { kind: 'saved', path: `C:/home/Mnemosyne Apps/Pixel FX/${nameFor(1)}`, bytes: 3 };
+  }),
+  appFolder: vi.fn(async () => ({ kind: 'ok', folder: 'C:/home/Mnemosyne Apps/Pixel FX' })),
+  writePngOnce: vi.fn(async (rel: string) => {
+    if ([...host.taken].some((prefix) => rel.startsWith(prefix))) return { kind: 'refused', code: 'EXISTS' };
+    host.written.push(rel);
+    return { kind: 'saved' };
   }),
   showInFolder: vi.fn(async () => undefined),
   openLink: vi.fn(async () => undefined),
@@ -98,7 +106,7 @@ afterEach(() => {
   localStorage.clear();
   vi.restoreAllMocks();
   vi.mocked(renderSheet).mockClear();
-  Object.assign(host, { hold: false, failSet: false, state: { favorites: ['water/drip'] }, release: null, saved: [] });
+  Object.assign(host, { hold: false, failSet: false, state: { favorites: ['water/drip'] }, release: null, saved: [], written: [], taken: new Set() });
 });
 
 const tiles = () => document.querySelectorAll('.fx-grid .tile');
@@ -224,5 +232,24 @@ describe('what moves', () => {
     expect(pause).toHaveBeenLastCalledWith(true);
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(pause).toHaveBeenLastCalledWith(false);
+  });
+});
+
+describe('saving every effect shown, for the other apps', () => {
+  it('saves one sheet per effect of the filter, under the full view’s names, and keeps the ones already there', async () => {
+    localStorage.setItem('mnemo-pixel-fx.prefs', JSON.stringify({ filter: 'favorites', flip: true }));
+    localStorage.setItem('mnemo-pixel-fx.favorites', JSON.stringify(['water/drip', 'fire/torch']));
+    host.state = { favorites: ['water/drip', 'fire/torch'] };
+    await act(async () => { render(<App />); });
+    expect(tiles()).toHaveLength(2);
+    host.taken.add('sheets/fire-torch_');
+    const button = screen.getByRole('button', { name: /Save the 2 effects shown/ });
+    expect(button.textContent).toBe('');
+    await act(async () => { fireEvent.click(button); });
+    await screen.findByText(/1 sheets saved · 1 already there · 0 skipped/);
+    expect(host.written).toHaveLength(1);
+    expect(host.written[0]).toMatch(/^sheets\/water-drip_.*_mirrored\.png$/);
+    // Never a copy name: running it again changes nothing
+    expect(host.written[0]).not.toMatch(/-2\.png$/);
   });
 });
